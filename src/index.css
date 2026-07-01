@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@custom-variant light (&:where(.light, .light *));
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  /* SCADA accent palette */
+  --color-scada-blue-50: #eef6ff;
+  --color-scada-blue-400: #4da3ff;
+  --color-scada-blue-500: #2186eb;
+  --color-scada-blue-600: #1768c2;
+
+  --color-scada-cyan-400: #22d3ee;
+  --color-scada-green-400: #34d399;
+  --color-scada-green-500: #10b981;
+  --color-scada-yellow-400: #fbbf24;
+  --color-scada-red-500: #ef4444;
+  --color-scada-red-600: #dc2626;
+
+  --color-panel: #0f1620;
+  --color-panel-2: #131c29;
+  --color-surface: #0b1119;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html.light {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-surface text-slate-200 antialiased;
+    font-family: var(--font-sans);
+    margin: 0;
+  }
+
+  html.light body {
+    @apply bg-slate-50 text-slate-800;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-panel/80 backdrop-blur-md border border-slate-800/80 rounded-xl shadow-[0_8px_30px_rgba(0,0,0,0.35)];
+  }
+
+  html.light .glass-card {
+    @apply bg-white/80 border-slate-200 shadow-[0_8px_30px_rgba(0,0,0,0.06)];
+  }
+
+  .led {
+    box-shadow: 0 0 6px currentColor, 0 0 2px currentColor;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgba(148, 163, 184, 0.3);
+    border-radius: 9999px;
+  }
+}
